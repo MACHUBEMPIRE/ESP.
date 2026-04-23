@@ -1,1 +1,68 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/MACHUBEMPIRE/ESP/main/ESP", true))()
+-- by Mac
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local function removeESP(char)
+    local esp = char:FindFirstChild("ESP")
+    if esp then
+        esp:Destroy()
+    end
+end
+
+local function applyESP(p, char)
+    local myTeam = LocalPlayer:GetAttribute("Team")
+    local enemyTeam = p:GetAttribute("Team")
+
+    if p ~= LocalPlayer
+    and myTeam ~= nil
+    and enemyTeam ~= nil
+    and enemyTeam ~= myTeam then
+        
+        if char:FindFirstChild("ESP") then return end
+        
+        local highlight = Instance.new("Highlight")
+        highlight.Name = "ESP"
+        highlight.FillColor = Color3.fromRGB(255, 255, 150) -- aca cambian el color al que gusten
+        highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+        highlight.FillTransparency = 0.5
+        highlight.OutlineTransparency = 0
+        highlight.Adornee = char
+        highlight.Parent = char
+    else
+        removeESP(char)
+    end
+end
+
+local function updatePlayer(p)
+    if p.Character then
+        applyESP(p, p.Character)
+    end
+end
+
+local function setupPlayer(p)
+    if p == LocalPlayer then return end
+
+    p.CharacterAdded:Connect(function(char)
+        task.wait(0.5)
+        applyESP(p, char)
+    end)
+
+    p:GetAttributeChangedSignal("Team"):Connect(function()
+        updatePlayer(p)
+    end)
+
+    LocalPlayer:GetAttributeChangedSignal("Team"):Connect(function()
+        updatePlayer(p)
+    end)
+
+    if p.Character then
+        applyESP(p, p.Character)
+    end
+end
+
+for _, p in ipairs(Players:GetPlayers()) do
+    setupPlayer(p)
+end
+
+Players.PlayerAdded:Connect(setupPlayer)
+        

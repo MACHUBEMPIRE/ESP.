@@ -1,68 +1,61 @@
--- by Mac
-local Players = game:GetService("Players")
-local LocalPlayer = Players.LocalPlayer
+-- by Mac (obf)
+local a=game:GetService(string.char(80,108,97,121,101,114,115))
+local b=a.LocalPlayer
 
-local function removeESP(char)
-    local esp = char:FindFirstChild("ESP")
-    if esp then
-        esp:Destroy()
-    end
+local function c(d)
+    local e=d:FindFirstChild(string.char(69,83,80))
+    if e then e:Destroy()end
 end
 
-local function applyESP(p, char)
-    local myTeam = LocalPlayer:GetAttribute("Team")
-    local enemyTeam = p:GetAttribute("Team")
+local function f(g,h)
+    local i=b:GetAttribute(string.char(84,101,97,109))
+    local j=g:GetAttribute(string.char(84,101,97,109))
 
-    if p ~= LocalPlayer
-    and myTeam ~= nil
-    and enemyTeam ~= nil
-    and enemyTeam ~= myTeam then
-        
-        if char:FindFirstChild("ESP") then return end
-        
-        local highlight = Instance.new("Highlight")
-        highlight.Name = "ESP"
-        highlight.FillColor = Color3.fromRGB(255, 255, 150) -- aca cambian el color al que gusten
-        highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
-        highlight.FillTransparency = 0.5
-        highlight.OutlineTransparency = 0
-        highlight.Adornee = char
-        highlight.Parent = char
+    if g~=b and i~=nil and j~=nil and j~=i then
+        if h:FindFirstChild(string.char(69,83,80))then return end
+
+        local k=Instance.new(string.char(72,105,103,104,108,105,103,104,116))
+        k.Name=string.char(69,83,80)
+        k.FillColor=Color3.fromRGB(255,255,150)
+        k.OutlineColor=Color3.fromRGB(255,255,255)
+        k.FillTransparency=0.5
+        k.OutlineTransparency=0
+        k.Adornee=h
+        k.Parent=h
     else
-        removeESP(char)
+        c(h)
     end
 end
 
-local function updatePlayer(p)
-    if p.Character then
-        applyESP(p, p.Character)
+local function l(m)
+    if m.Character then
+        f(m,m.Character)
     end
 end
 
-local function setupPlayer(p)
-    if p == LocalPlayer then return end
+local function n(o)
+    if o==b then return end
 
-    p.CharacterAdded:Connect(function(char)
+    o.CharacterAdded:Connect(function(p)
         task.wait(0.5)
-        applyESP(p, char)
+        f(o,p)
     end)
 
-    p:GetAttributeChangedSignal("Team"):Connect(function()
-        updatePlayer(p)
+    o:GetAttributeChangedSignal(string.char(84,101,97,109)):Connect(function()
+        l(o)
     end)
 
-    LocalPlayer:GetAttributeChangedSignal("Team"):Connect(function()
-        updatePlayer(p)
+    b:GetAttributeChangedSignal(string.char(84,101,97,109)):Connect(function()
+        l(o)
     end)
 
-    if p.Character then
-        applyESP(p, p.Character)
+    if o.Character then
+        f(o,o.Character)
     end
 end
 
-for _, p in ipairs(Players:GetPlayers()) do
-    setupPlayer(p)
+for _,q in ipairs(a:GetPlayers())do
+    n(q)
 end
 
-Players.PlayerAdded:Connect(setupPlayer)
-        
+a.PlayerAdded:Connect(n)
